@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
-
+from ASPServer.RationalClosureAPI import RationalClosureASPApi
+from ASPServer.BaseRankAPI import BaseRankASPApi
 
 class RationalClosure(ABC):
     @abstractmethod
@@ -19,4 +20,6 @@ class RationalClosureService(RationalClosure):
         return False
 
     def compute_base_rank(self, knowledge_base: List[str]) -> str:
-        return " > ".join(knowledge_base)
+        baseRankComputer = BaseRankASPApi()
+        resultingMinimalModel = baseRankComputer.get_base_rank_models(",".join(knowledge_base))
+        return resultingMinimalModel

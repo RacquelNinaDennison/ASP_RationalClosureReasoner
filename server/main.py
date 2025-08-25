@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from RationalClosureController import rational_closure_controller
+from RationalClosureController import router
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI()
 app.add_middleware(
@@ -10,4 +10,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(rational_closure_controller.router, prefix="/rational-closure")
+app.include_router(router, prefix="/rational-closure")

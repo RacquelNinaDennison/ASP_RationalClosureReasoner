@@ -20,6 +20,7 @@ derive(top,Y,N) :- derive(X,Y,N1), derive(-X,Y,N) , N1 >= N.
 :- derive(X,Y,N), derive(X,-Y,N).
 :- derive(-X,_,N), derive(top,X,N).
 :- derive(_,-X,N), derive(top,X,N).
+
 :- rank(implication(X,_),N1), rank(implication(X,_),N2), N1 != N2, not classical(X,_), not coded_classical(X,_).
 :- infer(top,X), infer(-X,X). 
 :- infer(top,Z), infer(top,X), infer(Z,-X). 

@@ -10,8 +10,11 @@ class BaseRankASPApi:
         self.models = []
 
     def run_base_rank(self, instance: str):
-        """Run Clingo with a given ASP instance."""
-        self.models = []  # reset models
+        """Run Clingo with a given ASP instance.
+        
+        The input expected: defeasible(X,Y) and classical(X,Y) facts.
+        """
+        self.models = [] 
         ctl = clingo.Control()
         ctl.add("base", [], instance)
         ctl.add("base", [], self.base_rank_encoding)
@@ -28,3 +31,18 @@ class BaseRankASPApi:
         self.run_base_rank(instance)
         last_model = self.models[-1] if self.models else ""
         return last_model if last_model.endswith(". ") else last_model + "."
+
+if __name__ == "__main__":
+    instance = """
+    defeasible(bird,fly).
+    classical(penguin,bird).
+    classical(penguin,-fly).
+    """
+
+    api = BaseRankASPApi()
+    result = api.get_base_rank_models(instance)
+
+    print("ASP Input Instance:")
+    print(instance)
+    print("\nResulting Model:")
+    print(result)
