@@ -23,5 +23,6 @@ def generate_base_rank(req: KnowledgeBaseRequest):
 
 @router.post("/ask-query", response_model=QueryResponse)
 def ask_query(req: QueryRequest):
+    print("Received query:", req.query)
     result = service.compute_rational_closure_entailment(req.query)
     return {"result": result}

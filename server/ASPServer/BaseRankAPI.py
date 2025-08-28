@@ -30,7 +30,7 @@ class BaseRankASPApi:
         """Return the last model for the given instance."""
         self.run_base_rank(instance)
         last_model = self.models[-1] if self.models else ""
-        #last_model = last_model if last_model.endswith(". ") else last_model + "."
+        last_model = last_model if last_model.endswith(". ") else last_model + "."
         root = Path(__file__).parent
         out_file = root / filename
         out_file.parent.mkdir(parents=True, exist_ok=True)  
