@@ -11,7 +11,7 @@ class QueryRequest(BaseModel):
 
 
 class BaseRankResponse(BaseModel):
-    base_rank: str
+    base_rank: List[str]
 
 
 class QueryResponse(BaseModel):
