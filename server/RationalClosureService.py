@@ -71,7 +71,7 @@ class RationalClosureService(RationalClosure):
                 grouped[rank].append(implication)
         return grouped
 
-    def compute_rational_closure_entailment(self, query: str) -> Tuple[bool, Optional[str], Optional[float]:
+    def compute_rational_closure_entailment(self, query: str) -> Tuple[bool, Optional[str], Optional[float]]:
         """Compute rational closure entailment with enhanced error handling"""
         try:
             # Validate query format

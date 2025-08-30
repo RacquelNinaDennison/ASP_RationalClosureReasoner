@@ -6,13 +6,10 @@ from models import (
     QueryRequest,
     BaseRankResponse,
     QueryResponse,
-    ErrorResponse,
     HealthResponse,
 )
 import logging
-from datetime import datetime
 
-# Configure logging
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
@@ -38,11 +35,7 @@ async def generate_base_rank(req: KnowledgeBaseRequest):
     """Generate base rank from knowledge base"""
     try:
         logger.info(f"Received knowledge base request with {len(req.knowledge_base)} entries")
-        
-        # Compute base rank
         base_rank_entries, grouped_ranks = service.compute_base_rank(req.knowledge_base)
-        
-        # Prepare response
         response = BaseRankResponse(
             base_rank=base_rank_entries,
             total_entries=len(base_rank_entries),
@@ -72,7 +65,6 @@ async def ask_query(req: QueryRequest):
     try:
         logger.info(f"Received query request: {req.query}")
         
-        # Compute entailment
         result, explanation, confidence = service.compute_rational_closure_entailment(req.query)
         
         # Prepare response
@@ -129,30 +121,4 @@ async def validate_format(entry: str):
         )
 
 
-@router.exception_handler(RationalClosureError)
-async def rational_closure_exception_handler(request, exc):
-    """Custom exception handler for RationalClosureError"""
-    error_response = ErrorResponse(
-        error=str(exc),
-        details="A rational closure computation error occurred",
-        timestamp=datetime.now().isoformat()
-    )
-    return JSONResponse(
-        status_code=status.HTTP_400_BAD_REQUEST,
-        content=error_response.dict()
-    )
-
-
-@router.exception_handler(Exception)
-async def general_exception_handler(request, exc):
-    """General exception handler"""
-    logger.error(f"Unhandled exception: {exc}")
-    error_response = ErrorResponse(
-        error="Internal server error",
-        details="An unexpected error occurred",
-        timestamp=datetime.now().isoformat()
-    )
-    return JSONResponse(
-        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        content=error_response.dict()
-    )
+# Exception handlers removed - they should be on the main app, not on the router
