@@ -9,6 +9,7 @@ inference(-Y,-X) :- rank(implication(X,Y),N1), guess(N), N<=N1.
 inference(-Z,-X) :- inference(X,Y), rank(implication(Y,Z),N1), guess(N), N<=N1.
 
 :- query(X,Y), inference(X,Y), inference(X,-Y).
+
 entailed(true):- inference(X,Y), query(X,Y).
 entailed(false) :- not entailed(true).
 % want to choose the minimal subset which will answer our query

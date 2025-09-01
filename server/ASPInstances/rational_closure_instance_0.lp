@@ -1,2 +1,3 @@
-rank(implication(a,v),inf). rank(implication(a,b),0).
-query(tweety,gli).
+rank(implication(birds,fly),0). rank(implication(penguins,birds),1). rank(implication(penguins,-fly),1).
+query(birds,fly).
+query(birds,fly).

@@ -1,5 +1,7 @@
 implication(X,Y) :- defeasible(X,Y).
 implication(X,Y) :- classical(X,Y).
+
+
 statement_count(C):- C = #count{X,Y : implication(X,Y)}.
 % ranking all classical statements on the infinite level 
 rank(implication(X,Y),inf) :- classical(X,Y).

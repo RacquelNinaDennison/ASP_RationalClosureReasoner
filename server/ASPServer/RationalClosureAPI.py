@@ -24,7 +24,7 @@ class RationalClosureASPApi:
     def get_rational_closure_models(self, instanceFile: str):
         root = Path(__file__).parent
         instance_path = root / instanceFile  
-
+        print("Loading instance from:", instance_path)
         if not instance_path.exists():
             raise FileNotFoundError(f"Instance file not found: {instance_path}")
 
