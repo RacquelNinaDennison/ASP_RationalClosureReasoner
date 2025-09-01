@@ -84,7 +84,6 @@ async def startup_event():
     logger.info("Starting Rational Closure ASP API...")
     logger.info("API is ready to handle requests")
 
-# Shutdown event
 @app.on_event("shutdown")
 async def shutdown_event():
     logger.info("Shutting down Rational Closure ASP API...")

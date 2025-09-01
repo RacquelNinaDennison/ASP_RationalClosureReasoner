@@ -2,12 +2,6 @@ from pydantic import BaseModel, Field, validator
 from typing import List, Optional, Dict, Any
 from enum import Enum
 
-
-class QueryType(str, Enum):
-    DEFEASIBLE = "defeasible"
-    CLASSICAL = "classical"
-
-
 class KnowledgeBaseRequest(BaseModel):
     knowledge_base: List[str] = Field(..., min_items=1, description="List of knowledge base entries")
     

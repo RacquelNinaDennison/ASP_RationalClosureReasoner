@@ -66,8 +66,6 @@ async def ask_query(req: QueryRequest):
         logger.info(f"Received query request: {req.query}")
         
         result, explanation, confidence = service.compute_rational_closure_entailment(req.query)
-        
-        # Prepare response
         response = QueryResponse(
             result=result,
             explanation=explanation,
@@ -90,35 +88,3 @@ async def ask_query(req: QueryRequest):
             detail="Internal server error occurred"
         )
 
-
-@router.get("/validate-format")
-async def validate_format(entry: str):
-    """Validate the format of a knowledge base entry or query"""
-    try:
-        from RationalClosureService import RationalClosureService
-        temp_service = RationalClosureService()
-        
-        # Try to determine if it's a knowledge base entry or query
-        if entry.startswith(('defeasible(', 'classical(')):
-            is_valid = temp_service._validate_knowledge_base_entry(entry)
-            entry_type = "knowledge base entry"
-        else:
-            is_valid = temp_service._validate_query_format(entry)
-            entry_type = "query"
-        
-        return {
-            "entry": entry,
-            "type": entry_type,
-            "is_valid": is_valid,
-            "message": f"Entry is a valid {entry_type}" if is_valid else f"Entry is not a valid {entry_type}"
-        }
-        
-    except Exception as e:
-        logger.error(f"Validation error: {e}")
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Validation failed: {str(e)}"
-        )
-
-
-# Exception handlers removed - they should be on the main app, not on the router
