@@ -1,3 +1,4 @@
-defeasible(birds,fly).
-defeasible(penguins,birds). 
-defeasible(penguins,-fly). 
+defeasible(mammals,liveyoung).
+defeasible(platypus,mammals). 
+defeasible(platypus,-liveyoung). 
+defeasible(perry,platypus). 
